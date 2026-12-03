@@ -62,7 +62,7 @@ automated recovery to make after-hours pages rare.</p>
   <li><span class="skill-cat">DNS, DHCP &amp; Identity:</span> BIND, Unbound, ISC Kea, OpenLDAP, LDAP host authentication (NSS/pam_ldap), RADIUS</li>
   <li><span class="skill-cat">Security:</span> Linux hardening, iptables/nftables, Fail2ban, SELinux/AppArmor, TLS/Let's Encrypt</li>
   <li><span class="skill-cat">Web, Data &amp; Process:</span> Apache, Nginx, PostgreSQL, MySQL; formal change control, runbooks, Jira, RequestTracker, MediaWiki</li>
-  <li><span class="skill-cat">Earlier experience:</span> Solaris, AIX, HP-UX, OpenBSD/pf, Oracle, JBoss, GlassFish, F5 BIG-IP, Citrix NetScaler, CFEngine3, OSPF/MPLS</li>
+  <li><span class="skill-cat">Earlier experience:</span> Solaris, AIX, HP-UX, OpenBSD/pf, Oracle, JBoss, GlassFish, Citrix NetScaler, CFEngine3, OSPF/MPLS</li>
 </ul>
 
 <h2>Professional Experience</h2>
@@ -83,14 +83,18 @@ automated recovery to make after-hours pages rare.</p>
   <li>Built a hot-standby Kea DHCPv4 HA pair (Kea 3.0, Rocky Linux 9, PostgreSQL) across two Proxmox hosts, with configs in Git, a drift check, and a scripted failover test measuring ~58 s failover and verifying lease sync.</li>
   <li>Built off-site restic backups from TrueNAS to Oracle Cloud over a WireGuard overlay, with tiered daily/weekly/monthly retention and scheduled full-data integrity checks (restic check --read-data).</li>
   <li>Migrated approximately 30 TB of storage from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool using PCIe SATA passthrough under Proxmox; redesigned cross-host storage access around NFS.</li>
+  <li>Built a nested vSphere 8 lab (two ESXi hosts on separate Proxmox servers, vCenter appliance, distributed switch, NFS shared datastore); tested vMotion and a vSphere HA host failure (failed host detected in 18 s, VM restarted on the surviving host), and migrated test VMs to Proxmox with its native ESXi importer.</li>
   <li>Run a Flask/PostgreSQL application publicly at <a href="https://tasks.greenbean.org">tasks.greenbean.org</a> through a self-managed Nginx/Let's Encrypt reverse proxy on Oracle Cloud, tunneled over WireGuard, with custom Icinga2 health checks.</li>
 </ul>
 
 <h3>Contract Systems Engineer (project-based) — Sendwell, Inc.</h3>
 <p class="role-meta">2015 – 2022 · Bloomfield Hills, MI / Remote</p>
 <ul>
-  <li>Rebuilt a production virtualization host remotely over IPMI (MegaRAID arrays, Proxmox, pfSense firewall with segmented networks), and recovered a crashed host whose mdadm array failed to assemble at boot, restoring VM services the same night.</li>
-  <li>Built and supported LAMP and Python/WSGI application servers for developers, including Apache vhosts, MySQL/PostgreSQL, account and privilege management, database recovery, and data migration.</li>
+  <li>Retained on contract after the 2015 transition to build and support several LAMP and Python/WSGI application server environments for the development team, including Apache virtual hosts, PHP, MySQL and PostgreSQL, account and privilege management, database recovery, and data migration between hosts.</li>
+  <li>Ran Proxmox on several large dedicated servers at a hosting provider, managed remotely over IPMI, with a router/firewall VM and VLANs isolating a separate environment for each contract development project; sized CPU, RAM, disks, and LVM per project and managed per-developer users, permissions, and firewall access.</li>
+  <li>Repurposed a physical host remotely over IPMI as an isolated environment for outside contract developers: MegaRAID arrays (RAID1 boot, RAID0 VM storage), Proxmox, and a pfSense firewall VM with separate management, internal, and public networks, exposing only the developers' VMs through port forwarding.</li>
+  <li>Recovered a crashed virtualization host whose degraded mdadm array failed to assemble at boot: reassembled the array, reactivated LVM, and restored VM services the same night, then located the failed disk by its bay LED (ledctl) and had it replaced through a data center ticket.</li>
+  <li>Compiled out-of-tree kernel drivers for Fusion-io PCIe flash, built an mdadm array across the devices, and presented it to virtual machines as Proxmox thin-pool storage.</li>
 </ul>
 
 <h3>Senior Systems Engineer — Sendwell, Inc.</h3>
@@ -113,8 +117,9 @@ automated recovery to make after-hours pages rare.</p>
 <h3>Senior Systems Engineer — ESPN, The Walt Disney Company</h3>
 <p class="role-meta">2011 · Seattle, WA</p>
 <ul>
-  <li>Supported globally distributed, high-traffic ESPN.com and ESPN3.com infrastructure on Red Hat clusters and F5 BIG-IP, automating fleet configuration with CFEngine3; provisioned hosts and configurations for a live data center migration.</li>
-  <li>Troubleshot production services under peak national traffic and administered clustered Sun GlassFish application servers, including capacity planning with SolarWinds.</li>
+  <li>Supported globally distributed, high-traffic ESPN.com and ESPN3.com infrastructure on Red Hat Enterprise Linux, and prepared hosts, networking, and application configurations for a live data center migration.</li>
+  <li>Restored fantasy chat service for tens of thousands of users on an NFL Sunday by tracing dropped connections to a full ip_conntrack table on multiple RHEL chat hosts; with stateful filtering already handled upstream, unloaded the redundant connection-tracking module on each affected host, recovering service without a full stack restart.</li>
+  <li>Troubleshot production services under peak national traffic and administered Sun GlassFish Java application servers; automated system configuration across the server fleet using CFEngine3.</li>
 </ul>
 
 <h3>Senior Systems Administrator — Entertainment Publications</h3>

@@ -45,24 +45,24 @@
 </p>
 
 <h2>Summary</h2>
-<p>Linux/Unix systems administrator with extensive production experience, including
-globally distributed ESPN/Disney web infrastructure and a high-volume transactional
-platform running 200+ VMs in colocation. On-call in every role, using monitoring and
-automated recovery to make after-hours pages rare.</p>
+<p>Linux/Unix systems administrator with extensive production experience in structured,
+ticket-driven environments, including globally distributed ESPN/Disney web infrastructure
+and a high-volume transactional platform running 200+ VMs in colocation. Working remotely
+since 2013 and on-call in every role, using monitoring and automated recovery to make
+after-hours pages rare.</p>
 
 <h2>Skills</h2>
 <ul>
-  <li><span class="skill-cat">Linux &amp; Unix:</span> Ubuntu, Debian, RHEL/CentOS, Rocky Linux, SUSE, FreeBSD, systemd, SSH, Bash, log and performance analysis, troubleshooting</li>
-  <li><span class="skill-cat">Patching &amp; Software Management:</span> apt/dpkg, yum/rpm, package and software lifecycle, OS major-version upgrades, PXE/kickstart provisioning, server rebuilds and re-imaging</li>
-  <li><span class="skill-cat">Automation &amp; Configuration Management:</span> Ansible, SaltStack, Terraform, Bash, Git/GitHub, cron, systemd timers</li>
-  <li><span class="skill-cat">Monitoring &amp; Incident Response:</span> Nagios (including event handlers for automated recovery), Icinga2, Grafana, Uptime Kuma, ELK/Elastic Stack, Cacti, syslog/journalctl, alert triage, root-cause analysis</li>
-  <li><span class="skill-cat">Virtualization &amp; Hardware:</span> Proxmox VE, VMware ESXi, KVM, LXC, Docker, k3s, Oracle Cloud (OCI); IPMI/iDRAC, BIOS/firmware, hardware RAID</li>
-  <li><span class="skill-cat">Storage &amp; Backup:</span> LVM, mdadm, EXT3/EXT4/XFS, NFS, Samba, ZFS (TrueNAS), restic, rsync, backup verification and recovery</li>
-  <li><span class="skill-cat">Networking:</span> TCP/IP, VLANs, NIC bonding, MTU, OPNsense, WireGuard, OpenVPN, Cisco IOS, tcpdump</li>
-  <li><span class="skill-cat">DNS, DHCP &amp; Identity:</span> BIND, Unbound, ISC Kea, OpenLDAP, LDAP host authentication (NSS/pam_ldap), RADIUS</li>
-  <li><span class="skill-cat">Security:</span> Linux hardening, iptables/nftables, Fail2ban, SELinux/AppArmor, TLS/Let's Encrypt</li>
-  <li><span class="skill-cat">Web, Data &amp; Process:</span> Apache, Nginx, PostgreSQL, MySQL; formal change control, runbooks, Jira, RequestTracker, MediaWiki</li>
-  <li><span class="skill-cat">Earlier experience:</span> Solaris, AIX, HP-UX, OpenBSD/pf, Oracle, JBoss, GlassFish, Citrix NetScaler, CFEngine3, OSPF/MPLS</li>
+  <li><span class="skill-cat">Linux &amp; Unix:</span> Ubuntu, Debian, RHEL, Rocky Linux, CentOS, FreeBSD, systemd, SSH, SELinux, AppArmor, log and performance analysis, troubleshooting</li>
+  <li><span class="skill-cat">Patching &amp; Provisioning:</span> apt/dpkg, dnf/yum/rpm, security patching and vulnerability remediation (Qualys), OS major-version upgrades, PXE/kickstart, server rebuilds and re-imaging</li>
+  <li><span class="skill-cat">Automation &amp; Infrastructure as Code:</span> Ansible, SaltStack, Vagrant, Terraform, Bash, awk, Python, Git/GitHub, cron, systemd timers</li>
+  <li><span class="skill-cat">Monitoring &amp; Incident Response:</span> Nagios (event handlers for automated recovery), Icinga2, Grafana, Uptime Kuma, ELK/Elastic Stack, SNMP (Cacti), syslog/journalctl, alert triage, root-cause analysis, post-incident review</li>
+  <li><span class="skill-cat">Virtualization &amp; Hardware:</span> Proxmox VE, VMware vSphere (ESXi, vCenter), KVM, Docker, Kubernetes (k3s), Oracle Cloud (OCI); Dell, Supermicro, and IBM servers, IPMI/iDRAC, BIOS/firmware, hardware RAID, vendor RMAs</li>
+  <li><span class="skill-cat">Storage &amp; Backup:</span> LVM, mdadm, EXT4/XFS, NFS, iSCSI, SAN/NAS, ZFS (TrueNAS), restic, rsync, backup verification, disaster recovery</li>
+  <li><span class="skill-cat">Networking &amp; Security:</span> TCP/IP, VLANs, NIC bonding, InfiniBand, firewalls (OPNsense, pfSense, nftables/iptables), VPN (WireGuard, OpenVPN), Cisco IOS, tcpdump, Linux hardening, TLS/Let's Encrypt</li>
+  <li><span class="skill-cat">DNS, DHCP &amp; Identity:</span> BIND, ISC Kea, OpenLDAP, LDAP host authentication (PAM/NSS), RADIUS, Active Directory (domain build, user accounts)</li>
+  <li><span class="skill-cat">Web, Data &amp; Process:</span> Apache, Nginx, PostgreSQL, MySQL; formal change control, Agile, SOPs and runbooks, Jira, RequestTracker, MediaWiki</li>
+  <li><span class="skill-cat">Earlier experience:</span> Java application servers (JBoss, GlassFish), Oracle, load balancing (Citrix NetScaler), CFEngine3, Jenkins (Hudson), OSPF/MPLS, Solaris, AIX, HP-UX</li>
 </ul>
 
 <h2>Professional Experience</h2>
@@ -78,13 +78,12 @@ automated recovery to make after-hours pages rare.</p>
 <h3>Independent Infrastructure Projects</h3>
 <p class="role-meta">2022 – Present · Ormond Beach, FL</p>
 <ul>
-  <li>Troubleshoot Linux, network, storage, virtualization, and service failures using logs, packet capture, and system tools; document failure modes, verification steps, and recovery procedures.</li>
-  <li>Maintain Ansible playbooks configuring all six hosts in the environment (k3s, PostgreSQL, Icinga2, and a cloud-hosted Nginx reverse proxy) from a single Git-managed repository (<a href="https://github.com/greenbeanorg/homelab-automation">homelab-automation</a>).</li>
-  <li>Built a hot-standby Kea DHCPv4 HA pair (Kea 3.0, Rocky Linux 9, PostgreSQL) across two Proxmox hosts, with configs in Git, a drift check, and a scripted failover test measuring ~58 s failover and verifying lease sync.</li>
-  <li>Built off-site restic backups from TrueNAS to Oracle Cloud over a WireGuard overlay, with tiered daily/weekly/monthly retention and scheduled full-data integrity checks (restic check --read-data).</li>
-  <li>Migrated approximately 30 TB of storage from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool using PCIe SATA passthrough under Proxmox; redesigned cross-host storage access around NFS.</li>
+  <li>Built a hot-standby Kea DHCPv4 HA pair (Kea 3.0, Rocky Linux 9, PostgreSQL) across two Proxmox hosts, with configs in Git, a drift check, and a scripted failover test measuring ~58 s failover and verifying lease sync; load-tested the server with perfdhcp to saturation at ~2,700 leases/s (CPU-bound).</li>
   <li>Built a nested vSphere 8 lab (two ESXi hosts on separate Proxmox servers, vCenter appliance, distributed switch, NFS shared datastore); tested vMotion and a vSphere HA host failure (failed host detected in 18 s, VM restarted on the surviving host), and migrated test VMs to Proxmox with its native ESXi importer.</li>
-  <li>Run a Flask/PostgreSQL application publicly at <a href="https://tasks.greenbean.org">tasks.greenbean.org</a> through a self-managed Nginx/Let's Encrypt reverse proxy on Oracle Cloud, tunneled over WireGuard, with custom Icinga2 health checks.</li>
+  <li>Maintain Ansible playbooks configuring all six hosts in the environment (k3s, PostgreSQL, Icinga2, and a cloud-hosted Nginx reverse proxy) from a single Git-managed repository (homelab-automation).</li>
+  <li>Built nightly off-site restic backups from TrueNAS to Oracle Cloud over WireGuard, with tiered retention (7 daily, 4 weekly, 6 monthly), automatic pruning, and a weekly full-data integrity check (restic check --read-data).</li>
+  <li>Migrated approximately 30 TB of storage from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool using PCIe SATA passthrough under Proxmox; redesigned cross-host storage access around NFS.</li>
+  <li>Run a Flask/PostgreSQL application publicly at tasks.greenbean.org through a self-managed Nginx/Let's Encrypt reverse proxy on Oracle Cloud, tunneled over WireGuard, with custom Icinga2 health checks.</li>
 </ul>
 
 <h3>Contract Systems Engineer (project-based) — Sendwell, Inc.</h3>
@@ -100,11 +99,13 @@ automated recovery to make after-hours pages rare.</p>
 <h3>Senior Systems Engineer — Sendwell, Inc.</h3>
 <p class="role-meta">2013 – 2015 · Bloomfield Hills, MI / Hybrid (remote ~3 days/week)</p>
 <ul>
-  <li>Owned production on-call and cut pages from a few a month to a few a year; built Nagios event handlers that restarted a crash-prone delivery service over SSH, retried once, and escalated only if the restart failed, so the pipeline recovered without manual intervention.</li>
-  <li>Operated and troubleshot high-volume transactional infrastructure in colocation on Ubuntu/Debian and CentOS, VMware ESXi, and Proxmox, resolving issues spanning operating system, network, storage, and application layers.</li>
-  <li>Co-led a staged production migration from VMware ESXi to Proxmox to eliminate VMware licensing: resolved driver, NIC-naming, and SCSI-to-virtio issues in a dev environment using production images, then converted one of four clustered hosts at a time in after-hours windows with a scripted import and post-cutover validation.</li>
-  <li>Built custom Nagios and Cacti monitoring covering 200+ VMs and automated backup pipelines using rsync, shell scripting, and ghettoVCB; deployed Logstash agents to centralize Apache/Nginx logs in ELK.</li>
-  <li>Managed OpenLDAP, including centralized Linux host authentication via NSS/pam_ldap, plus DHCP and BIND DNS; maintained SaltStack configuration management, defined the fleet hostname standard, and kept documentation and ticketing in MediaWiki and RequestTracker.</li>
+  <li>Operated high-volume transactional infrastructure in colocation as one of two engineers: 200+ VMs on Ubuntu/Debian and CentOS across four VMware ESXi (later Proxmox) hosts, at ~5 Gbps sustained throughput.</li>
+  <li>Served VM storage over NFS from a 36-SSD mdadm RAID10 server (~17 TB) across a redundant InfiniBand fabric, so a failed host's VMs restarted automatically on the others (vSphere HA, later Proxmox HA); built a redundant 10GbE core with host NIC bonding and VRRP upstream failover.</li>
+  <li>Owned production on-call and cut pages from a few a month to a few a year; built Nagios event handlers that restarted a crashed core service over SSH, retried once, and escalated only if the restart failed.</li>
+  <li>Defined the fleet hostname standard (site, environment, role) and used it with SaltStack to patch 100+ Ubuntu/Debian and CentOS VMs by host group, at least quarterly; provisioned and destroyed worker VMs on demand with Vagrant and SaltStack.</li>
+  <li>Co-led a staged production migration from VMware ESXi to Proxmox to eliminate VMware licensing: resolved driver, NIC-naming, and SCSI-to-virtio issues in a dev environment using production images, then converted one of four clustered hosts at a time in after-hours windows with a scripted import, post-cutover validation, and no customer-facing downtime.</li>
+  <li>Built custom Nagios and SNMP (Cacti) monitoring covering the full fleet, using traffic graphs for capacity planning; centralized Apache/Nginx logs in ELK with Logstash agents.</li>
+  <li>Wrote most of the internal wiki: build standards, SOPs, and post-incident reviews; managed OpenLDAP (PAM/NSS host logins), DHCP, and BIND DNS; kept a disaster-recovery footprint at the office with tested restores for every VM type.</li>
   <li>Served as sole IT support for an office of fewer than 20 staff alongside production duties, supporting staff MacBooks and Windows laptops, Wi-Fi, and VPN access.</li>
 </ul>
 
@@ -117,27 +118,28 @@ automated recovery to make after-hours pages rare.</p>
 <h3>Senior Systems Engineer — ESPN, The Walt Disney Company</h3>
 <p class="role-meta">2011 · Seattle, WA</p>
 <ul>
-  <li>Supported globally distributed, high-traffic ESPN.com and ESPN3.com infrastructure on Red Hat Enterprise Linux, and prepared hosts, networking, and application configurations for a live data center migration.</li>
+  <li>Supported ESPN.com's production platform (a few hundred servers serving up to ~100K requests per second at peak) on a seven-person systems engineering team, covering on-call operations and a live data center migration; automated fleet configuration with CFEngine3.</li>
   <li>Restored fantasy chat service for tens of thousands of users on an NFL Sunday by tracing dropped connections to a full ip_conntrack table on multiple RHEL chat hosts; with stateful filtering already handled upstream, unloaded the redundant connection-tracking module on each affected host, recovering service without a full stack restart.</li>
-  <li>Troubleshot production services under peak national traffic and administered Sun GlassFish Java application servers; automated system configuration across the server fleet using CFEngine3.</li>
+  <li>Troubleshot production services under peak national traffic and administered Sun GlassFish Java application servers.</li>
 </ul>
 
 <h3>Senior Systems Administrator — Entertainment Publications</h3>
 <p class="role-meta">2009 – 2011 · Troy, MI</p>
 <ul>
-  <li>Maintained physical and virtual CentOS, SUSE Linux, and VMware ESXi infrastructure in colocation, supporting high-traffic web and application platforms across dev/UAT/production.</li>
-  <li>Partnered with developers on hundreds of production deployments under formal change control, promoting releases through dev/UAT/production.</li>
-  <li>Provisioned CentOS servers over PXE network boot using kickstart automated installs, and integrated Linux hosts with centralized LDAP authentication using NSS and pam_ldap.</li>
-  <li>Mentored junior sysadmins and developers on Linux infrastructure and on JBoss configuration and performance tuning.</li>
-  <li>Built Nagios event handlers to automatically restart failing services, and supported MySQL and Oracle on RHEL, including Oracle installer kernel tuning.</li>
+  <li>Maintained physical and virtual CentOS, Red Hat, and VMware ESXi infrastructure in colocation on a team of five to seven, supporting high-traffic web and commerce platforms across dev/UAT/production.</li>
+  <li>Patched dozens of CentOS and RHEL servers on at least a quarterly cycle under formal change control, keeping production systems passing their PCI scans, with out-of-cycle fixes from Qualys findings coordinated with the security officer.</li>
+  <li>Provisioned CentOS servers over PXE with kickstart, using custom post-install shell scripts that configured each build to its dev, UAT, or production standard; integrated hosts with centralized LDAP authentication (PAM/NSS).</li>
+  <li>Deployed hundreds of releases across a dozen four-instance production JBoss clusters (about 165 instances across three sites), promoting Java WAR builds from dev through UAT to production under formal change control in an Agile shop, working with Jenkins (Hudson).</li>
+  <li>Mentored junior sysadmins and developers on Linux and on JBoss configuration and performance; built Nagios event handlers to restart failing services automatically.</li>
+  <li>Supported Oracle and MySQL databases backing production platforms, including the kernel, shared-memory, and system-limit tuning the Oracle installer required on Red Hat Enterprise Linux.</li>
 </ul>
 
 <h3>Network / Systems Administrator — ND Industries, Inc.</h3>
 <p class="role-meta">2005 – 2009 · Troy, MI</p>
 <ul>
   <li>Ran core Linux and BSD infrastructure on Ubuntu, Debian, and FreeBSD (BIND DNS, Apache, Samba, MySQL, mail, Linux RAID, NIC bonding), with company-wide Nagios monitoring and documentation in MediaWiki.</li>
-  <li>Performed hands-on server deployment, OS installation, hardware troubleshooting, disk replacement, and RAID configuration on Dell PowerEdge servers in the company's on-site data center.</li>
-  <li>Supported an AT&amp;T MPLS WAN with OSPF across multiple offices, troubleshot routing on Cisco IOS, and built OpenVPN remote access authenticated through RADIUS and LDAP.</li>
+  <li>Administered 20+ servers across divisions and sites, centered on the company's on-site data center: deployment, OS installation and patching, hardware troubleshooting, disk replacement, RAID configuration, and Dell RMAs.</li>
+  <li>Maintained the company's Cisco routers on an AT&amp;T-managed MPLS WAN (OSPF) linking offices in Michigan, Arizona, California, Illinois, and China, running diagnostics and working with AT&amp;T support on circuit issues; built OpenVPN remote access authenticated through RADIUS and OpenLDAP.</li>
   <li>Built and administered OpenLDAP central authentication (VPN, email, Samba); installed and administered Jira for IT ticketing.</li>
 </ul>
 

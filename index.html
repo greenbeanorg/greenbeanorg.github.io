@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>greenbean.org — Andy Alexander — Linux Systems Administrator</title>
-<meta name="description" content="Andy Alexander, Linux systems administrator — five featured infrastructure projects, documented as production-style runbooks.">
+<meta name="description" content="Andy Alexander, Linux systems administrator — six featured infrastructure projects, documented as production-style runbooks.">
 <style>
   :root{--bg:#fff;--fg:#1a1a1a;--muted:#555;--accent:#0a5;--border:#ddd;--code-bg:#f6f8fa;}
   @media (prefers-color-scheme: dark){
@@ -48,49 +48,48 @@ every day; anything marked <em>lab</em> is a lab.</p>
 <h2>Featured projects</h2>
 
 <div class="proj">
-<h3>1. Infrastructure as code</h3>
-<p>Terraform provisions the hosts on Proxmox and Ansible configures them: a three-node
-k3s cluster, PostgreSQL, Icinga2, and an nginx/Let's Encrypt reverse proxy on a cloud
-host. It ran a small Flask + PostgreSQL app on the public internet. The app is offline
-for now, so its host can be used for other labs.</p>
-<p><span class="label">Design choice:</span> the public entry point is the cloud host,
-which reaches home over WireGuard — the home network accepts no inbound connections.</p>
-<p><span class="label">Honest limit:</span> all three k3s nodes share one physical host,
-so it's a working multi-node cluster, not real fault tolerance.</p>
-<p class="links"><a href="https://github.com/greenbeanorg/homelab-automation">Repo and write-up</a></p>
+<h3>1. Replacing the live router's drive and RAM in 6.5 minutes</h3>
+<p>One small Proxmox host runs the OPNsense router, so internet, DHCP and routing between
+VLANs all depend on it. It needed a new NVMe, a fresh install and different RAM. The first
+plan did all of that during the outage and allowed 1 to 2 hours.</p>
+<p><span class="label">Design choice:</span> do the work beforehand. The new drive was
+installed and configured inside a VM on another host through PCI passthrough, while the
+old router kept running. The router was copied over and test-booted with its network
+isolated, so it couldn't clash with the live one.</p>
+<p><span class="label">Result:</span> the outage was only the hardware swap: 6.5 minutes,
+measured by Prometheus. A script with twelve pass/fail checks approved the final copy, and
+the old drive was set aside untouched as the way back.</p>
+<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/ROUTER-HOST-REBUILD-2026-12.md">Runbook</a> ·
+<a href="https://github.com/greenbeanorg/homelab-automation/tree/master/router-host">Cutover script</a></p>
 </div>
 
 <div class="proj">
-<h3>2. Kea DHCP high availability <span class="tag">lab</span></h3>
-<p>A hot-standby Kea DHCPv4 pair on Rocky Linux 9 (SELinux enforcing) across two Proxmox
-hosts, behind an ISP-style OPNsense relay with option 82. Configs live in Git with a
-drift check that runs before every deploy.</p>
-<p><span class="label">Design choice:</span> each peer keeps its own PostgreSQL lease
-database — a shared database would be the single point of failure HA exists to remove.</p>
-<p><span class="label">Result:</span> a scripted failover test stops the primary, gets a
-real client lease from the standby, and confirms that lease synced back on failback —
-about 58 s to failover. A perfdhcp load test found saturation near 2,700 leases/s and
-showed the limit was CPU.</p>
-<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/KEA-DHCP-HA.md">HA runbook</a> ·
-<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/KEA-DHCP-LAB.md">Relay lab</a> ·
-<a href="https://github.com/greenbeanorg/homelab-automation/tree/master/kea">Configs and failover test</a></p>
+<h3>2. Internal DNS that survives losing a server</h3>
+<p>PowerDNS primary and BIND secondary on separate hosts, behind two Pi-holes. Ansible
+builds it, and host records are generated from the Ansible inventories. A second role sets
+the OPNsense firewall policy that stops devices from going around it.</p>
+<p><span class="label">What testing found:</span> it looked redundant on paper, but stopping
+one nameserver broke internal DNS on both Pi-holes for two minutes. The fix was one line.</p>
+<p><span class="label">Result:</span> with each nameserver stopped in turn for 30 s, 69 of 69
+lookups were answered on both Pi-holes. The nightly database backup was restored and
+matched the live server on all four zones.</p>
+<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/AUTHORITATIVE-DNS.md">DNS runbook</a> ·
+<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/DNS-ENFORCEMENT.md">Firewall policy</a> ·
+<a href="https://github.com/greenbeanorg/homelab-automation/blob/master/ansible/dns.yml">Code</a></p>
 </div>
 
 <div class="proj">
-<h3>3. Storage and backups</h3>
-<p>Migrated 30 TB from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool, using PCIe
-SATA controller passthrough under Proxmox, and moved cross-host storage access to NFS.
-Off-site backups go to a cloud host with restic; UPS shutdown is handled by NUT.</p>
-<p><span class="label">Design choices:</span> restic runs on TrueNAS itself (the real data
-source, one less hop to break) and targets the WireGuard overlay address, so the backup
-endpoint is never exposed to the internet. NUT runs on a dedicated Raspberry Pi, with
-staggered thresholds so storage always shuts down before the hypervisor.</p>
-<p><span class="label">Result:</span> backups and full <code>restic check --read-data</code>
-verification run on a schedule; the shutdown sequence was reboot-tested across all three
-hosts.</p>
-<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/TRUENAS.md">Storage migration</a> ·
-<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/RESTIC-BACKUP.md">Backups</a> ·
-<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/UPS.md">UPS</a></p>
+<h3>3. Rolling patches that stop themselves <span class="tag">lab</span></h3>
+<p>An Ansible playbook patches web servers behind HAProxy. It starts with one server, drains
+it, updates it, checks it, and only then moves on to the rest.</p>
+<p><span class="label">Result:</span> a healthy run patched all three servers with 0 of 966
+requests failed. Then I broke the first server on purpose: the run stopped there, the other
+two were never touched, and 0 of 453 requests failed. A check added afterwards now catches
+that fault in 2.5 s, before the server is touched.</p>
+<p><span class="label">Honest limit:</span> three small servers and a synthetic request loop,
+with a single load balancer.</p>
+<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/ROLLING-PATCH-CANARY-2026-12.md">Runbook</a> ·
+<a href="https://github.com/greenbeanorg/homelab-automation/blob/master/lab-fleet/patch.yml">Playbook</a></p>
 </div>
 
 <div class="proj">
@@ -111,7 +110,24 @@ hosts.</p>
 </div>
 
 <div class="proj">
-<h3>5. Nested vSphere 8 cluster <span class="tag">lab</span></h3>
+<h3>5. Storage, backups and power</h3>
+<p>Migrated 30 TB from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool, using PCIe
+SATA controller passthrough under Proxmox, and moved cross-host storage access to NFS.
+Off-site backups go to a cloud host with restic; UPS shutdown is handled by NUT.</p>
+<p><span class="label">Design choices:</span> restic runs on TrueNAS itself (the real data
+source, one less hop to break) and targets the WireGuard overlay address, so the backup
+endpoint is never exposed to the internet. Three UPSes report to
+two small dedicated NUT servers, and storage always shuts down before its hypervisor.</p>
+<p><span class="label">Result:</span> backups and full <code>restic check --read-data</code>
+verification run on a schedule; the shutdown sequence for the storage server and its
+hypervisor was reboot-tested.</p>
+<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/TRUENAS.md">Storage migration</a> ·
+<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/RESTIC-BACKUP.md">Backups</a> ·
+<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/UPS.md">UPS</a></p>
+</div>
+
+<div class="proj">
+<h3>6. VMware and Proxmox high availability <span class="tag">lab</span></h3>
 <p>A two-host ESXi 8 cluster with vCenter, nested on Proxmox: vCenter deployed by the CLI
 installer from a JSON template, inventory and a distributed switch built with
 <code>govc</code>, an NFS shared datastore, templates, and a VMware → Proxmox migration
@@ -120,15 +136,17 @@ with Proxmox's native importer.</p>
 Intel generations, so vMotion works without EVC; vCenter stays on local storage, so losing
 the NFS server can't take the management plane down with it.</p>
 <p><span class="label">Result:</span> vMotion at zero packet loss, and a vSphere HA test
-by hard-stopping a host — failure detected in 18 s and the VM restarted on the survivor.</p>
-<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/VSPHERE-NESTED-LAB.md">Runbook</a></p>
+by hard-stopping a host: failure detected in 18 s and the VM restarted on the survivor. The
+same test on a nested Proxmox HA cluster had the VM back in about 2 m 30 s.</p>
+<p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/VSPHERE-NESTED-LAB.md">vSphere</a> ·
+<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/PROXMOX-HA-NESTED-LAB-2026-12.md">Proxmox HA</a> ·
+<a href="https://github.com/greenbeanorg/homelab-docs/blob/main/VMWARE-TO-PROXMOX-ROCKY-2026-12.md">VMware to Proxmox by hand</a></p>
 </div>
 
 <h2>How it's wired</h2>
 <pre class="mermaid">
 flowchart TB
     INET(("Internet<br/>XGS-PON fiber"))
-    USER(["Public visitors"])
 
     subgraph SW ["MikroTik CRS310 switch"]
         BW["bridge-WAN<br/>ONT-on-a-stick SFP+"]
@@ -137,35 +155,39 @@ flowchart TB
 
     subgraph WU ["wu — Proxmox"]
         FW["OPNsense VM<br/>router · firewall · DHCP"]
-        PH2["pihole2<br/>secondary DNS + Unbound"]
     end
 
-    PH1["pihole<br/>primary DNS + Unbound"]
-    PI["pi2b<br/>NUT UPS server"]
+    PH1["pihole — ODROID<br/>primary DNS filter + Unbound"]
+    NUT["Two NUT servers<br/>three UPSes"]
 
     subgraph SWG ["swearengen — Proxmox"]
         NAS["TrueNAS SCALE<br/>ZFS RAIDZ1"]
-        APPS["Plex · Home Assistant"]
+        NS1["ns1<br/>PowerDNS primary"]
+        APPS["Monitoring · Plex<br/>Home Assistant"]
+    end
+
+    subgraph DOR ["dority — Proxmox"]
+        PH2["pihole2<br/>secondary DNS filter + Unbound"]
+        NS2["ns2<br/>BIND secondary"]
     end
 
     subgraph GAR ["garrett — Proxmox"]
-        K3S["k3s · PostgreSQL · Icinga2<br/>Terraform + Ansible"]
+        LABS["Labs"]
     end
 
-    KK1["kk1 — cloud<br/>WireGuard hub · nginx/TLS · backup target"]
+    KK1["kk1 — cloud<br/>WireGuard hub · off-site backups"]
     REMOTE["Remote site<br/>Proxmox · WireGuard spoke"]
 
     INET --- BW
     BW ---|"wu NIC 1"| FW
     FW ---|"wu NIC 2"| BL
     BL --- PH1
-    BL --- PI
+    BL --- NUT
     BL --- SWG
+    BL --- DOR
     BL --- GAR
     FW == "WireGuard" ==> KK1
     REMOTE == "WireGuard" ==> KK1
-    USER -->|"HTTPS"| KK1
-    KK1 -. "tasks.greenbean.org (offline)" .-> K3S
     NAS -. "restic" .-> KK1
 </pre>
 
@@ -182,13 +204,14 @@ neither house needs an inbound port
 
 <h2>Everything else</h2>
 <ul>
+  <li><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/MONITORING.md">Monitoring</a> — Prometheus, Alertmanager and Grafana for the
+  whole fleet, with unit-tested alert rules and phone alerts.</li>
+  <li><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/KEA-DHCP-HA.md">Kea DHCP failover pair</a> <span class="tag">lab</span> — a
+  scripted failover test (about 58 s) and a load test to about 2,700 leases/s.</li>
+  <li><a href="https://github.com/greenbeanorg/homelab-automation/">homelab-automation</a> — the Ansible, Terraform and scripts behind these
+  projects, checked by CI on every push.</li>
   <li><a href="https://github.com/greenbeanorg/homelab-docs">homelab-docs</a> — the full
-  runbook catalog by category: networking, storage, monitoring, troubleshooting, and labs.</li>
-  <li><a href="https://github.com/greenbeanorg/homelab-automation">homelab-automation</a> —
-  the Terraform, Ansible, Kea, and Uptime Kuma code behind the projects above.</li>
-  <li><a href="https://github.com/greenbeanorg/netwatch-freebsd">netwatch-freebsd</a> — a
-  FreeBSD/OPNsense port of a Rust network monitor, including the root cause of why it
-  failed to start on FreeBSD.</li>
+  runbook catalog: networking, storage, monitoring, troubleshooting and labs.</li>
 </ul>
 
 <footer>

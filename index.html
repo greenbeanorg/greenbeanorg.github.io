@@ -111,8 +111,8 @@ with a single load balancer.</p>
 
 <div class="proj">
 <h3>5. Storage, backups and power</h3>
-<p>Migrated 30 TB from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool, using PCIe
-SATA controller passthrough under Proxmox, and moved cross-host storage access to NFS.
+<p>Replaced an mdadm RAID5 array with TrueNAS SCALE on a ZFS RAIDZ1 pool (4 × 10 TB), with
+the SATA controller passed through under Proxmox, and moved cross-host storage access to NFS.
 Off-site backups go to a cloud host with restic; UPS shutdown is handled by NUT.</p>
 <p><span class="label">Design choices:</span> restic runs on TrueNAS itself (the real data
 source, one less hop to break) and targets the WireGuard overlay address, so the backup

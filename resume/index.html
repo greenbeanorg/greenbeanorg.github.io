@@ -56,12 +56,12 @@ after-hours pages rare.</p>
   <li><span class="skill-cat">Linux &amp; Unix:</span> Ubuntu, Debian, RHEL, Rocky Linux, CentOS, FreeBSD, systemd, SSH, SELinux, AppArmor, log and performance analysis, troubleshooting</li>
   <li><span class="skill-cat">Patching &amp; Provisioning:</span> apt/dpkg, dnf/yum/rpm, security patching and vulnerability remediation (Qualys), OS major-version upgrades, PXE/kickstart, server rebuilds and re-imaging</li>
   <li><span class="skill-cat">Automation &amp; Infrastructure as Code:</span> Ansible, SaltStack, Vagrant, Terraform, Bash, awk, Python, Git/GitHub, cron, systemd timers</li>
-  <li><span class="skill-cat">Monitoring &amp; Incident Response:</span> Nagios (event handlers for automated recovery), Icinga2, Grafana, Uptime Kuma, ELK/Elastic Stack, SNMP (Cacti), syslog/journalctl, alert triage, root-cause analysis, post-incident review</li>
+  <li><span class="skill-cat">Monitoring &amp; Incident Response:</span> Nagios (event handlers for automated recovery), Prometheus/Alertmanager, Grafana, Icinga2, Uptime Kuma, ELK/Elastic Stack, SNMP (Cacti), syslog/journalctl, alert triage, root-cause analysis, post-incident review</li>
   <li><span class="skill-cat">Virtualization &amp; Hardware:</span> Proxmox VE, VMware vSphere (ESXi, vCenter), KVM, Docker, Kubernetes (k3s), Oracle Cloud (OCI); Dell, Supermicro, and IBM servers, IPMI/iDRAC, BIOS/firmware, hardware RAID, vendor RMAs</li>
   <li><span class="skill-cat">Storage &amp; Backup:</span> LVM, mdadm, EXT4/XFS, NFS, iSCSI, SAN/NAS, ZFS (TrueNAS), restic, rsync, backup verification, disaster recovery</li>
   <li><span class="skill-cat">Networking &amp; Security:</span> TCP/IP, VLANs, NIC bonding, InfiniBand, firewalls (OPNsense, pfSense, nftables/iptables), VPN (WireGuard, OpenVPN), Cisco IOS, tcpdump, Linux hardening, TLS/Let's Encrypt</li>
-  <li><span class="skill-cat">DNS, DHCP &amp; Identity:</span> BIND, ISC Kea, OpenLDAP, LDAP host authentication (PAM/NSS), RADIUS, Active Directory (domain build, user accounts)</li>
-  <li><span class="skill-cat">Web, Data &amp; Process:</span> Apache, Nginx, PostgreSQL, MySQL; formal change control, Agile, SOPs and runbooks, Jira, RequestTracker, MediaWiki</li>
+  <li><span class="skill-cat">DNS, DHCP &amp; Identity:</span> BIND, PowerDNS, ISC Kea, OpenLDAP, LDAP host authentication (PAM/NSS), RADIUS, Active Directory (domain build, user accounts)</li>
+  <li><span class="skill-cat">Web, Data &amp; Process:</span> Apache, Nginx, HAProxy, PostgreSQL, MySQL; formal change control, Agile, SOPs and runbooks, Jira, RequestTracker, MediaWiki</li>
   <li><span class="skill-cat">Earlier experience:</span> Java application servers (JBoss, GlassFish), Oracle, load balancing (Citrix NetScaler), CFEngine3, Jenkins (Hudson), OSPF/MPLS, Solaris, AIX, HP-UX</li>
 </ul>
 
@@ -78,9 +78,12 @@ after-hours pages rare.</p>
 <h3>Independent Infrastructure Projects</h3>
 <p class="role-meta">2022 – Present · Ormond Beach, FL</p>
 <ul>
+  <li>Rebuilt the Proxmox host under a live OPNsense router (new NVMe drive, fresh install, RAM swap) with a 6.5-minute outage, against 1 to 2 hours in the first plan, by building and test-booting the replacement in advance on another host.</li>
+  <li>Deployed internal authoritative DNS with Ansible: a PowerDNS primary and BIND secondary on separate hosts. Tested failover by stopping each server in turn; all 69 test lookups were answered.</li>
+  <li>Built and tested rolling patches in a lab: an Ansible playbook drains and patches web servers behind HAProxy, starting with a single canary. With the first server broken on purpose, the run stopped there and 0 of 453 requests failed.</li>
+  <li>Monitor 22 hosts with Prometheus, Alertmanager, and Grafana, with alerts sent to a phone and most exporters deployed by Ansible.</li>
   <li>Built a hot-standby Kea DHCPv4 HA pair (Kea 3.0, Rocky Linux 9, PostgreSQL) across two Proxmox hosts, with configs in Git, a drift check, and a scripted failover test measuring ~58 s failover and verifying lease sync; load-tested the server with perfdhcp to saturation at ~2,700 leases/s (CPU-bound).</li>
   <li>Built a nested vSphere 8 lab (two ESXi hosts on separate Proxmox servers, vCenter appliance, distributed switch, NFS shared datastore); tested vMotion and a vSphere HA host failure (failed host detected in 18 s, VM restarted on the surviving host), and migrated test VMs to Proxmox with its native ESXi importer.</li>
-  <li>Maintain Ansible playbooks configuring all six hosts in the environment (k3s, PostgreSQL, Icinga2, and a cloud-hosted Nginx reverse proxy) from a single Git-managed repository (homelab-automation).</li>
   <li>Built nightly off-site restic backups from TrueNAS to Oracle Cloud over WireGuard, with tiered retention (7 daily, 4 weekly, 6 monthly), automatic pruning, and a weekly full-data integrity check (restic check --read-data).</li>
   <li>Migrated approximately 30 TB of storage from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool using PCIe SATA passthrough under Proxmox; redesigned cross-host storage access around NFS.</li>
   <li>Built and ran a public Flask/PostgreSQL application (currently offline) through a self-managed Nginx/Let's Encrypt reverse proxy on Oracle Cloud, tunneled over WireGuard, with custom Icinga2 health checks.</li>

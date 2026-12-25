@@ -119,7 +119,8 @@ source, one less hop to break) and targets the WireGuard overlay address, so the
 endpoint is never exposed to the internet. Three UPSes report to
 two small dedicated NUT servers, and storage always shuts down before its hypervisor.</p>
 <p><span class="label">Result:</span> backups and full <code>restic check --read-data</code>
-verification run on a schedule; the shutdown sequence for the storage server and its
+verification run on a schedule, with phone alerts if either fails or stops running. One
+folder was restored as a test and matched the source exactly. The shutdown sequence for the storage server and its
 hypervisor was reboot-tested.</p>
 <p class="links"><a href="https://github.com/greenbeanorg/homelab-docs/blob/main/TRUENAS.md">Storage migration</a> ·
 <a href="https://github.com/greenbeanorg/homelab-docs/blob/main/RESTIC-BACKUP.md">Backups</a> ·

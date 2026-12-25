@@ -83,7 +83,7 @@ after-hours pages rare.</p>
   <li>Maintain Ansible playbooks configuring all six hosts in the environment (k3s, PostgreSQL, Icinga2, and a cloud-hosted Nginx reverse proxy) from a single Git-managed repository (homelab-automation).</li>
   <li>Built nightly off-site restic backups from TrueNAS to Oracle Cloud over WireGuard, with tiered retention (7 daily, 4 weekly, 6 monthly), automatic pruning, and a weekly full-data integrity check (restic check --read-data).</li>
   <li>Migrated approximately 30 TB of storage from mdadm RAID5 to TrueNAS SCALE with a ZFS RAIDZ1 pool using PCIe SATA passthrough under Proxmox; redesigned cross-host storage access around NFS.</li>
-  <li>Run a Flask/PostgreSQL application publicly at tasks.greenbean.org through a self-managed Nginx/Let's Encrypt reverse proxy on Oracle Cloud, tunneled over WireGuard, with custom Icinga2 health checks.</li>
+  <li>Built and ran a public Flask/PostgreSQL application (currently offline) through a self-managed Nginx/Let's Encrypt reverse proxy on Oracle Cloud, tunneled over WireGuard, with custom Icinga2 health checks.</li>
 </ul>
 
 <h3>Contract Systems Engineer (project-based) — Sendwell, Inc.</h3>

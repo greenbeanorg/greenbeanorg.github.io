@@ -48,16 +48,16 @@ every day; anything marked <em>lab</em> is a lab.</p>
 <h2>Featured projects</h2>
 
 <div class="proj">
-<h3>1. Infrastructure as code, live in public</h3>
+<h3>1. Infrastructure as code</h3>
 <p>Terraform provisions the hosts on Proxmox and Ansible configures them: a three-node
 k3s cluster, PostgreSQL, Icinga2, and an nginx/Let's Encrypt reverse proxy on a cloud
-host. It runs a Flask + PostgreSQL app anyone can use.</p>
+host. It ran a small Flask + PostgreSQL app on the public internet. The app is offline
+for now, so its host can be used for other labs.</p>
 <p><span class="label">Design choice:</span> the public entry point is the cloud host,
 which reaches home over WireGuard — the home network accepts no inbound connections.</p>
 <p><span class="label">Honest limit:</span> all three k3s nodes share one physical host,
 so it's a working multi-node cluster, not real fault tolerance.</p>
-<p class="links"><a href="https://tasks.greenbean.org">Live demo</a> ·
-<a href="https://github.com/greenbeanorg/homelab-automation">Repo and write-up</a></p>
+<p class="links"><a href="https://github.com/greenbeanorg/homelab-automation">Repo and write-up</a></p>
 </div>
 
 <div class="proj">
@@ -165,7 +165,7 @@ flowchart TB
     FW == "WireGuard" ==> KK1
     REMOTE == "WireGuard" ==> KK1
     USER -->|"HTTPS"| KK1
-    KK1 -. "tasks.greenbean.org" .-> K3S
+    KK1 -. "tasks.greenbean.org (offline)" .-> K3S
     NAS -. "restic" .-> KK1
 </pre>
 
